@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  .container
+    h2 Welcome to Lab 4
+    p This application demonstrates image and QR code generation using Express and Pug.
+    .cards
+      .card
+        h3 Image Generator
+        p Generate random images with custom dimensions and effects using Picsum Photos.
+        a.button(href='/generate-image') Generate Image
+      .card
+        h3 QR Code Generator
+        p Create QR codes with custom text and dimensions using Image Charts API.
+        a.button(href='/generate-qr-code') Generate QR Code

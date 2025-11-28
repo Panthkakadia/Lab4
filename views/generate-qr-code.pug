@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  .container
+    h2 Generate QR Code
+    .form-container
+      form(method='POST', action='/generate-qr-code')
+        .form-group
+          label(for='value') QR Code Content:
+          input(type='text', id='value', name='value', placeholder='Enter text or URL', value=formData ? formData.value : '', required)
+        
+        .form-group
+          label(for='width') Width (pixels):
+          input(type='number', id='width', name='width', min='50', max='500', value=formData ? formData.width : '150', required)
+        
+        .form-group
+          label(for='height') Height (pixels):
+          input(type='number', id='height', name='height', min='50', max='500', value=formData ? formData.height : '150', required)
+        
+        button(type='submit') Generate QR Code
+    
+    if qrCodeUrl
+      .result
+        h3 Generated QR Code
+        p QR Code URL: 
+          a(href=qrCodeUrl, target='_blank')= qrCodeUrl
+        .qr-container
+          img(src=qrCodeUrl, alt='Generated QR Code')

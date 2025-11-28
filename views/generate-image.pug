@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  .container
+    h2 Generate Image
+    .form-container
+      form(method='POST', action='/generate-image')
+        .form-group
+          label(for='width') Width (pixels):
+          input(type='number', id='width', name='width', min='50', max='1000', value=formData ? formData.width : '200', required)
+        
+        .form-group
+          label(for='height') Height (pixels):
+          input(type='number', id='height', name='height', min='50', max='1000', value=formData ? formData.height : '300', required)
+        
+        .form-group
+          label(for='blur') Blur (0-10):
+          input(type='number', id='blur', name='blur', min='0', max='10', value=formData ? formData.blur : '0')
+        
+        .form-group
+          label(for='grayscale')
+            input(type='checkbox', id='grayscale', name='grayscale', checked=formData && formData.grayscale === 'on')
+            |  Grayscale
+        
+        button(type='submit') Generate Image
+    
+    if imageUrl
+      .result
+        h3 Generated Image
+        p Image URL: 
+          a(href=imageUrl, target='_blank')= imageUrl
+        .image-container
+          img(src=imageUrl, alt='Generated Image')
